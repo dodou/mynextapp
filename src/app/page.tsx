@@ -1,9 +1,24 @@
 import Image from "next/image";
+import DatabaseInfo from "./data";
+import MywebTable from "./myweb-table";
+
+function CurrentTime() {
+  const currentTime = new Date();
+  return (
+    <div className="text-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
+      <p className="text-sm text-gray-600 dark:text-gray-300">当前时间:</p>
+      <p className="text-lg font-semibold">{currentTime.toLocaleString()}</p>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
     <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
+        <CurrentTime />
+        <DatabaseInfo />
+        <MywebTable />
         <Image
           className="dark:invert"
           src="/next.svg"
@@ -71,7 +86,7 @@ export default function Home() {
           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
           href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
           target="_blank"
-          rel="noopener noreferrer"
+            rel="noopener noreferrer"
         >
           <Image
             aria-hidden
@@ -80,7 +95,7 @@ export default function Home() {
             width={16}
             height={16}
           />
-          Examples
+          Examples！！
         </a>
         <a
           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
